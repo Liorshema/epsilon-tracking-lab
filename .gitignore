@@ -1,0 +1,45 @@
+# ROS 2 generated directories
+build/
+install/
+log/
+
+# Experiment outputs
+results/
+
+# Optional raw ML exports and future derived datasets (keep directory scaffolding).
+/ml_workspace/data/raw/*
+!/ml_workspace/data/raw/.gitkeep
+/ml_workspace/data/processed/*
+!/ml_workspace/data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ROS bag recordings
+rosbag2_*/
+# Test caches and local backups
+.pytest_cache/
+*.bak
+
+# Local workspace tree exports (tools/show_architecture.py is authoritative).
+project_tree*.txt
+
+# Native Gazebo actuator produced by setuptools develop builds.
+src/robot_simulation/robot_simulation/gazebo/_actuator*.so
+src/robot_simulation/robot_simulation/gazebo/_dartsim_recovery*.so
+
+# Local research environments and generated notebook outputs.
+/.venv-ml/
+/ml_workspace/.venv/
+/ml_workspace/notebooks/.ipynb_checkpoints/
+/ml_workspace/notebooks/outputs/

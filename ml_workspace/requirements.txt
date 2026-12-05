@@ -1,0 +1,18 @@
+# Optional research environment. Run from the repository root in a NEW Python 3.12 venv.
+# Never apply these NumPy pins to an existing ROS runtime to force compatibility.
+setuptools==75.8.2
+wheel==0.45.1
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.4
+jupyterlab==4.3.8
+ipykernel==6.29.5
+nbclient==0.10.2
+PyYAML==6.0.2
+# Existing pure Python contracts/helpers. No ROS imports for the default demo.
+-e ./src/robot_configuration
+-e ./src/robot_experiments
+-e ./src/robot_control
+-e ./ml_workspace
+-e ./ml_workspace/research_models/gaussian_process
+# Test-only providers are deliberately absent.

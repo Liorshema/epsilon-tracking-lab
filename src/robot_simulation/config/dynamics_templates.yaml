@@ -1,0 +1,669 @@
+# Authoring starting points only. Runtime defaults stay in dynamics.yaml.
+schema_version: 1
+templates:
+  constant_velocity:
+    name: Constant Velocity
+    source: {file: dynamics.yaml, group: dynamics.equation_state_space.parameters.model}
+  spring_damper:
+    name: Spring-Damper
+    definition: &cartesian
+      id: spring_damper
+      type: cartesian_composition
+      schema_version: 1
+      frame: world
+      state: &state
+        - {name: p, shape: [3], unit: m, initial: [1.0, 0.0, 1.0]}
+        - {name: v, shape: [3], unit: m/s, initial: [0.0, 0.2, 0.0]}
+      base:
+        id: spring
+        frame: world
+        output: &acceleration {shape: [3], unit: m/s^2}
+        parameters: &spring_parameters
+          stiffness: {value: 0.2, shape: [], unit: 1/s^2, minimum: 0.0}
+          damping: {value: 0.1, shape: [], unit: 1/s, minimum: 0.0}
+        expression: "-stiffness*p - damping*v"
+      interactions: []
+  turning:
+    name: Circular / Turning
+    definition:
+      <<: *cartesian
+      id: turning
+      base:
+        id: turning
+        frame: world
+        output: *acceleration
+        parameters: &turn_parameters
+          rate: {value: 0.4, shape: [], unit: 1/s}
+          axis: {value: [0.0, 0.0, 1.0], shape: [3], unit: '1'}
+        expression: "rate*cross(axis,v)"
+  spiral:
+    name: Spiral
+    definition:
+      <<: *cartesian
+      id: spiral
+      base:
+        id: spiral
+        frame: world
+        output: *acceleration
+        parameters:
+          <<: [*spring_parameters, *turn_parameters]
+        expression: "-stiffness*p - damping*v + rate*cross(axis,v)"
+  saturated_fight_flight:
+    name: Saturated Fight/Flight
+    definition: &saturated
+      <<: *cartesian
+      id: saturated_fight_flight
+      base: &saturated_radial
+        id: radial
+        frame: world
+        output: *acceleration
+        parameters: &saturated_parameters
+          a_max: {value: 0.15, shape: [], unit: m/s^2, exclusiveMinimum: 0.0}
+          transition_length: {value: 0.15, shape: [], unit: m, exclusiveMinimum: 0.0}
+          preferred_distance: {value: 1.0, shape: [], unit: m, exclusiveMinimum: 0.0}
+          damping: {value: 0.5, shape: [], unit: 1/s, minimum: 0.0}
+          epsilon: &epsilon {value: 1.0e-6, shape: [], unit: m, exclusiveMinimum: 0.0}
+        context: &tracking
+          tracking_position_world: {shape: [3], unit: m, frame: world}
+        intermediates: &radial_geometry
+          delta: "p-tracking_position_world"
+          distance: "norm(delta)"
+          direction: "delta/sqrt(dot(delta,delta)+epsilon**2)"
+        expression: "a_max*tanh((distance-preferred_distance)/transition_length)*direction-damping*v"
+      # Optional legacy circulation. Axis normalization preserves Python semantics.
+      interactions:
+        - id: tangential
+          enabled: false
+          frame: world
+          output: *acceleration
+          parameters:
+            acceleration: {value: 0.05, shape: [], unit: m/s^2, minimum: 0.0}
+            axis: {value: [0.0, 0.0, 2.0], shape: [3], unit: '1'}
+            epsilon: *epsilon
+          context: *tracking
+          intermediates:
+            axis_unit: "axis/norm(axis)"
+            tangent: "cross(axis_unit,p-tracking_position_world)"
+          expression: "acceleration*tangent/sqrt(dot(tangent,tangent)+epsilon**2)"
+  fight_flight:
+    name: Linear Fight/Flight
+    definition:
+      <<: *saturated
+      id: fight_flight
+      base:
+        <<: *saturated_radial
+        parameters:
+          alpha: {value: 1.0, shape: [], unit: 1/s^2, minimum: 0.0}
+          preferred_distance: {value: 1.0, shape: [], unit: m, exclusiveMinimum: 0.0}
+          damping: {value: 0.5, shape: [], unit: 1/s, minimum: 0.0}
+          epsilon: *epsilon
+        expression: "alpha*(distance-preferred_distance)*direction-damping*v"
+  blank_state_space:
+    name: Blank State-Space
+    definition:
+      id: custom_state_space
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state: [{name: q, shape: [], unit: '1', initial: 0.0}]
+      parameters:
+        rate: {value: 0.0, shape: [], unit: 1/s}
+      equations: {q: rate}
+  attractor:
+    name: 3D Attractor Dynamics
+    definition:
+      id: attractor_3d
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+        - {name: x, shape: [], unit: m, initial: 1.0}
+        - {name: y, shape: [], unit: m, initial: 0.0}
+        - {name: z, shape: [], unit: m, initial: 1.0}
+        - {name: vx, shape: [], unit: m/s, initial: 0.0}
+        - {name: vy, shape: [], unit: m/s, initial: 0.2}
+        - {name: vz, shape: [], unit: m/s, initial: 0.0}
+      parameters:
+        m: {value: 1.0, shape: [], unit: kg, exclusiveMinimum: 0.0}
+        k: {value: 0.2, shape: [], unit: kg/s^2, exclusiveMinimum: 0.0}
+        c: {value: 0.1, shape: [], unit: kg/s, exclusiveMinimum: 0.0}
+        g: {value: [0.0, 0.0, 1.0], shape: [3], unit: m}
+        omega: {value: [0.0, 0.0, 0.4], shape: [3], unit: 1/s}
+      intermediates:
+        position: '[x,y,z]'
+        velocity: '[vx,vy,vz]'
+        acceleration: '-(k/m)*(position-g)-(c/m)*velocity+cross(omega,velocity)'
+      equations: {x: vx, y: vy, z: vz, vx: 'acceleration[0]', vy: 'acceleration[1]', vz: 'acceleration[2]'}
+      outputs: {schema_version: 1, frame: world, position: '[x,y,z]'}
+
+  # Reusable authored models, preserved independently of user library history.
+  attractor_3d:
+    name: 3D Attractor Dynamics
+    definition:
+      id: attractor_3d
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: x
+        shape: []
+        unit: m
+        initial: 1.0
+      - name: y
+        shape: []
+        unit: m
+        initial: 1.0
+      - name: z
+        shape: []
+        unit: m
+        initial: 1.0
+      - name: vx
+        shape: []
+        unit: m/s
+        initial: 0.2
+      - name: vy
+        shape: []
+        unit: m/s
+        initial: 0.2
+      - name: vz
+        shape: []
+        unit: m/s
+        initial: 0.2
+      parameters:
+        m:
+          shape: []
+          unit: kg
+          value: 1
+          exclusiveMinimum: 0
+        k:
+          shape: []
+          unit: kg/s^2
+          value: 1
+          exclusiveMinimum: 0
+        c:
+          shape: []
+          unit: kg/s
+          value: 0.25
+          exclusiveMinimum: 0
+        g:
+          shape:
+          - 3
+          unit: m
+          value:
+          - 0.0
+          - 0.0
+          - 1.0
+        omega:
+          shape:
+          - 3
+          unit: 1/s
+          value:
+          - 0.0
+          - 0.0
+          - 0.4
+      intermediates:
+        position: '[x,y,z]'
+        velocity: '[vx,vy,vz]'
+        acceleration: -(k/m)*(position-g)-(c/m)*velocity+cross(omega,velocity)
+      equations:
+        x: vx
+        y: vy
+        z: vz
+        vx: acceleration[0]
+        vy: acceleration[1]
+        vz: acceleration[2]
+      outputs:
+        schema_version: 1
+        frame: world
+        position: '[x,y,z]'
+  halvorsen:
+    name: Halvorsen attractor
+    definition:
+      id: model_82d156d7578b435e88111fd5b9178c33
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: x
+        shape: []
+        unit: '1'
+        initial: -6.4
+      - name: y
+        shape: []
+        unit: '1'
+        initial: 0
+      - name: z
+        shape: []
+        unit: '1'
+        initial: 0
+      parameters:
+        rate:
+          shape: []
+          unit: 1/s
+          value: 1.0
+        alpha:
+          shape: []
+          unit: '1'
+          value: 1.4
+        scale:
+          shape: []
+          unit: m
+          value: 0.1
+      equations:
+        x: rate*(-alpha*x-4*y-4*z-y**2)
+        y: rate*(-alpha*y-4*z-4*x-z**2)
+        z: rate*(-alpha*z-4*x-4*y-x**2)
+      outputs:
+        schema_version: 1
+        frame: world
+        position: scale*[x,y,z]
+  aizawa:
+    name: Aizawa attractor
+    definition:
+      id: model_bc75f8534b954b89b6d86085cb6325e2
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: x
+        shape: []
+        unit: '1'
+        initial: 0.1
+      - name: y
+        shape: []
+        unit: '1'
+        initial: 0
+      - name: z
+        shape: []
+        unit: '1'
+        initial: 0
+      parameters:
+        a:
+          shape: []
+          unit: '1'
+          value: 0.95
+        b:
+          shape: []
+          unit: '1'
+          value: 0.7
+        c:
+          shape: []
+          unit: '1'
+          value: 0.6
+        d:
+          shape: []
+          unit: '1'
+          value: 3.5
+        e:
+          shape: []
+          unit: '1'
+          value: 0.25
+        f:
+          shape: []
+          unit: '1'
+          value: 0.1
+        rate:
+          shape: []
+          unit: 1/s
+          value: 0.25
+        scale:
+          shape: []
+          unit: m
+          value: 0.2
+        cx:
+          shape: []
+          unit: m
+          value: 1.5
+        cy:
+          shape: []
+          unit: m
+          value: 0.0
+        cz:
+          shape: []
+          unit: m
+          value: 1.3
+      equations:
+        x: rate*((z-b)*x-d*y)
+        y: rate*(d*x+(z-b)*y)
+        z: rate*(c+a*z-z**3/3-(x**2+y**2)*(1+e*z)+f*z*x**3)
+      outputs:
+        schema_version: 1
+        frame: world
+        position: '[cx+scale*x, cy+scale*y, cz+scale*z]'
+  thomas:
+    name: Thomas Attractor
+    definition:
+      id: model_f271a1b48c9f47ba9325c0cd8718a771
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: x
+        shape: []
+        unit: '1'
+        initial: 1.0
+      - name: y
+        shape: []
+        unit: '1'
+        initial: -1.0
+      - name: z
+        shape: []
+        unit: '1'
+        initial: 2.0
+      parameters:
+        rate:
+          shape: []
+          unit: 1/s
+          value: 5
+        b:
+          shape: []
+          unit: '1'
+          value: 0.18
+        scale:
+          shape: []
+          unit: m
+          value: 0.12
+        center:
+          shape:
+          - 3
+          unit: m
+          value:
+          - 1.5
+          - 0
+          - 1.4
+      equations:
+        x: rate*(sin(y)-b*x)
+        y: rate*(sin(z)-b*y)
+        z: rate*(sin(x)-b*z)
+      outputs:
+        schema_version: 1
+        frame: world
+        position: center+scale*[x,y,z]
+  drone_bounded:
+    name: Drone Bounded
+    definition:
+      id: drone_bounded
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: p
+        shape:
+        - 3
+        unit: m
+        initial:
+        - 0.5
+        - 0.0
+        - 1.8
+      - name: v
+        shape:
+        - 3
+        unit: m/s
+        initial:
+        - 0.0
+        - 0.4
+        - 0.2
+      parameters:
+        R:
+          shape: []
+          unit: m
+          value: 1.35
+        A:
+          shape: []
+          unit: m
+          value: 0.85
+        Om:
+          shape: []
+          unit: 1/s
+          value: 0.6
+        w:
+          shape: []
+          unit: 1/s
+          value: 1.25
+        wn:
+          shape: []
+          unit: 1/s
+          value: 3.5
+        c:
+          shape:
+          - 3
+          unit: m
+          value:
+          - 0.0
+          - 0.0
+          - 1.8
+        b:
+          shape: []
+          unit: '1'
+          value: 0.65
+        h:
+          shape: []
+          unit: '1'
+          value: 0.18
+      intermediates:
+        r: R-A*cos(Om*t)
+        q: c+[r*cos(w*t), b*r*sin(w*t), h*r*sin(2*w*t)]
+      equations:
+        p: v
+        v: wn**2*(q-p)-2*wn*v
+      deployment:
+        adapter: cartesian_target
+        position: p
+        velocity: v
+  aerobatic_bounded:
+    name: Aerobatic Bounded
+    definition:
+      id: aerobatic_bounded
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: p
+        shape:
+        - 3
+        unit: m
+        initial:
+        - 0.85
+        - 0.0
+        - 1.8
+      - name: v
+        shape:
+        - 3
+        unit: m/s
+        initial:
+        - 0.0
+        - 0.14835298641986802
+        - 0.8545132017534484
+      parameters:
+        R:
+          value: 1.5
+          shape: []
+          unit: m
+        A:
+          value: 0.65
+          shape: []
+          unit: m
+        Om:
+          value: 0.5235987755982988
+          shape: []
+          unit: 1/s
+        w:
+          value: 1.3962634015954636
+          shape: []
+          unit: 1/s
+        wn:
+          value: 3.5
+          shape: []
+          unit: 1/s
+        c:
+          value:
+          - 0.0
+          - 0.0
+          - 1.8
+          shape:
+          - 3
+          unit: m
+        b:
+          value: 0.25
+          shape: []
+          unit: '1'
+        h:
+          value: 0.72
+          shape: []
+          unit: '1'
+      intermediates:
+        r: R-A*cos(Om*t)
+        q: c+[r*cos(w*t), b*r*sin(w*t/2), h*r*sin(w*t)]
+      equations:
+        p: v
+        v: wn**2*(q-p)-2*wn*v
+      deployment:
+        adapter: cartesian_target
+        position: p
+        velocity: v
+  bird_bounded:
+    name: Bird Bounded
+    definition:
+      id: bird_bounded
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: p
+        shape:
+        - 3
+        unit: m
+        initial:
+        - 0.65
+        - 0.0
+        - 1.8
+      - name: v
+        shape:
+        - 3
+        unit: m/s
+        initial:
+        - 0.0
+        - 0.82
+        - 0.33
+      parameters:
+        R:
+          shape: []
+          unit: m
+          value: 1.45
+        A:
+          shape: []
+          unit: m
+          value: 0.8
+        Om:
+          shape: []
+          unit: 1/s
+          value: 0.44
+        w:
+          shape: []
+          unit: 1/s
+          value: 0.96
+        wn:
+          shape: []
+          unit: 1/s
+          value: 3.5
+        c:
+          shape:
+          - 3
+          unit: m
+          value:
+          - 0.0
+          - 0.0
+          - 1.8
+        b:
+          shape: []
+          unit: '1'
+          value: 0.65
+        h:
+          shape: []
+          unit: '1'
+          value: 0.32
+        j:
+          shape: []
+          unit: '1'
+          value: 0.07
+      intermediates:
+        r: R-A*cos(Om*t)
+        q: c+[r*cos(w*t), b*r*sin(2*w*t), r*(h*sin(w*t)+j*sin(3*w*t))]
+      equations:
+        p: v
+        v: wn**2*(q-p)-2*wn*v
+      deployment:
+        adapter: cartesian_target
+        position: p
+        velocity: v
+  glider_bounded:
+    name: Glider Bounded
+    definition:
+      id: glider_bounded
+      type: equation_state_space
+      schema_version: 1
+      frame: world
+      state:
+      - name: p
+        shape:
+        - 3
+        unit: m
+        initial:
+        - 0.9
+        - 0.0
+        - 2.2
+      - name: v
+        shape:
+        - 3
+        unit: m/s
+        initial:
+        - 0.0
+        - 1.3142690369727408
+        - 0.0
+      parameters:
+        R:
+          value: 1.55
+          shape: []
+          unit: m
+        A:
+          value: 0.65
+          shape: []
+          unit: m
+        Om:
+          value: 0.41887902047863906
+          shape: []
+          unit: 1/s
+        w:
+          value: 1.0833078115826873
+          shape: []
+          unit: 1/s
+        wn:
+          value: 3.5
+          shape: []
+          unit: 1/s
+        c:
+          value:
+          - 0.0
+          - 0.0
+          - 1.8
+          shape:
+          - 3
+          unit: m
+        H:
+          value: 0.4
+          shape: []
+          unit: m
+        B:
+          value: 0.9
+          shape: []
+          unit: '1'
+      intermediates:
+        r: R-A*cos(Om*t)
+        q: c+[r*cos(w*t+B*sin(Om*t)), r*sin(w*t+B*sin(Om*t)), H*cos(Om*t)]
+      equations:
+        p: v
+        v: wn**2*(q-p)-2*wn*v
+      deployment:
+        adapter: cartesian_target
+        position: p
+        velocity: v

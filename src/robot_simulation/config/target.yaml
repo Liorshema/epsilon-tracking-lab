@@ -1,0 +1,16 @@
+target:
+  geometry:
+    type: sphere
+    parameters:
+      radius: 0.1
+  appearance:
+    color:
+    - 1.0
+    - 0.3
+    - 0.1
+    - 1.0
+  physics:
+    kinematic: true
+    gravity: false
+    collision_enabled: false
+  dynamics: {}

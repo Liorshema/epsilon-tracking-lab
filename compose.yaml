@@ -1,0 +1,25 @@
+services:
+  testbed:
+    build:
+      context: .
+      args:
+        BUILD_JOBS: ${TESTBED_BUILD_JOBS:-1}
+        SOURCE_REVISION: ${TESTBED_SOURCE_REVISION:-}
+    image: ${TESTBED_IMAGE:-adaptive-target-tracking:local}
+    platform: linux/amd64
+    init: true
+    user: "10001:10001"
+    ports:
+      - "127.0.0.1:${TESTBED_PORT:-8050}:8050"
+    volumes:
+      - testbed-data:/data
+    shm_size: 512mb
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+volumes:
+  testbed-data:
+    name: ${TESTBED_DATA_VOLUME:-adaptive-target-tracking-data}

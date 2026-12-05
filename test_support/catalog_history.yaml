@@ -1,0 +1,1152 @@
+# Historical compatibility conditions for tests only; never installed or used by product initialization.
+experiments:
+  EXP-NOMINAL:
+    name: Nominal IMM tracking
+    legacy_entry: nominal.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.898977+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: nominal
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config:
+              package: robot_bringup
+              path: config/system_nominal.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 04b266a35ad7dd7ff93d093cccb746deb94dad1623b2b956664707bef22635c5
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.402981+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: nominal
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config:
+              package: robot_experiments
+              path: config/systems/nominal_tracking.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: c97922e4719e8c6a80e5d130c16297883cb24235d12e1f09738351ea85388349
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277020+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: nominal
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config: &id001
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.nominal_tracking
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 40d1845815048bbcf37a1b882a657291ed8237b96d8d6a61a3ac2912e29301b2
+  EXP-PREDICTION:
+    name: IMM versus CV tracking
+    legacy_entry: paired_prediction.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.901532+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: paired_prediction
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config:
+              package: robot_bringup
+              path: config/system_nominal.yaml
+          - name: cv
+            system_config:
+              package: robot_bringup
+              path: config/system_cv.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 1402b4da83ee7bae12de825456894e42e1ab331fb23c376c54e40b4526f5cb3a
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.403214+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: paired_prediction
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config:
+              package: robot_experiments
+              path: config/systems/nominal_tracking.yaml
+          - name: cv
+            system_config:
+              package: robot_experiments
+              path: config/systems/cv_prediction.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 3c4350789d2b6327420925b1973bed9433b994c3e9a578cadbf85f3f9dee0670
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277146+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: paired_prediction
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config: *id001
+          - name: cv
+            system_config: &id002
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.cv_prediction
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 8edc6c7b870a7e8637c0d637b2a1b041be08524be500309275d18f90e9a4f186
+  EXP-PREDICTION-COMPOSITION:
+    name: Explicit IMM versus CV tracking
+    legacy_entry: paired_prediction_composition.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.901697+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: paired_prediction
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config:
+              package: robot_bringup
+              path: config/systems/nominal_tracking.yaml
+          - name: cv
+            system_config:
+              package: robot_bringup
+              path: config/systems/cv_prediction.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 2a40afda884ad246b704106306e3ebc837699580fff045e049cf08484e502159
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.403332+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: paired_prediction
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config:
+              package: robot_experiments
+              path: config/systems/nominal_tracking.yaml
+          - name: cv
+            system_config:
+              package: robot_experiments
+              path: config/systems/cv_prediction.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 3c4350789d2b6327420925b1973bed9433b994c3e9a578cadbf85f3f9dee0670
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277219+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: paired_prediction
+          description: Matched sensor seed and physical scenario; IMM versus CV, no
+            claim of identical reactive trajectories.
+          duration: 6.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: imm
+            system_config: *id001
+          - name: cv
+            system_config: *id002
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+      overrides: {}
+      sha256: 8edc6c7b870a7e8637c0d637b2a1b041be08524be500309275d18f90e9a4f186
+  EXP-MANIPULATION:
+    name: Reactive manipulation A-E
+    legacy_entry: reactive_manipulation.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.903547+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: reactive_manipulation
+          description: Original nominal; challenge nominal; wrist15; wrist15 yaw-priority;
+            wrist30.
+          duration: 40.0
+          settling_time: 0.0
+          seeds:
+          - 42
+          - 917
+          variants:
+          - name: A
+            system_config:
+              package: robot_bringup
+              path: config/system_nominal.yaml
+          - name: B
+            system_config:
+              package: robot_bringup
+              path: config/system_manipulation_B.yaml
+          - name: C
+            system_config:
+              package: robot_bringup
+              path: config/system_manipulation_C.yaml
+          - name: D
+            system_config:
+              package: robot_bringup
+              path: config/system_manipulation_D.yaml
+          - name: E
+            system_config:
+              package: robot_bringup
+              path: config/system_manipulation_E.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 300.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 5514caa5f5b889d113685d288dfc0930ff2d38cc9a321cc0cb7baa6c5c14cfc3
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.403529+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: reactive_manipulation
+          description: Original nominal; challenge nominal; wrist15; wrist15 yaw-priority;
+            wrist30.
+          duration: 40.0
+          settling_time: 0.0
+          seeds:
+          - 42
+          - 917
+          variants:
+          - name: A
+            system_config:
+              package: robot_experiments
+              path: config/systems/nominal_tracking.yaml
+          - name: B
+            system_config:
+              package: robot_experiments
+              path: config/systems/manipulation_B.yaml
+          - name: C
+            system_config:
+              package: robot_experiments
+              path: config/systems/manipulation_C.yaml
+          - name: D
+            system_config:
+              package: robot_experiments
+              path: config/systems/manipulation_D.yaml
+          - name: E
+            system_config:
+              package: robot_experiments
+              path: config/systems/manipulation_E.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 300.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 6c22f3f8037b48454c5bba65e241b35082b7b5ce007df864e345a29e734c4f89
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277316+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: reactive_manipulation
+          description: Original nominal; challenge nominal; wrist15; wrist15 yaw-priority;
+            wrist30.
+          duration: 40.0
+          settling_time: 0.0
+          seeds:
+          - 42
+          - 917
+          variants:
+          - name: A
+            system_config: *id001
+          - name: B
+            system_config:
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.manipulation_B
+          - name: C
+            system_config:
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.manipulation_C
+          - name: D
+            system_config:
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.manipulation_D
+          - name: E
+            system_config:
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.manipulation_E
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 300.0
+            shutdown_timeout: 5.0
+            max_skew: 0.08
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: a7d30f1d492ad4538913b3c00dde8b93b2709cab116724fb5c8c14b4c6204c9b
+  EXP-SENSOR-NOISE-LEGACY:
+    name: Original sensor-noise comparison
+    legacy_entry: sensor_noise_comparison.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.903762+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            system_config:
+              package: robot_bringup
+              path: config/system_manipulation_D_localized.yaml
+          - name: higher_noise
+            system_config:
+              package: robot_bringup
+              path: config/system_localization_noise_study.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+      overrides: {}
+      sha256: f669e8c85161598bf0f1dc5ceafa64be279ae5a93c92432469568dd0c2ed91da
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.403658+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            system_config:
+              package: robot_experiments
+              path: config/systems/mobile_manipulator_pose_tracking.yaml
+          - name: higher_noise
+            system_config:
+              package: robot_experiments
+              path: config/systems/localization_noise_study.yaml
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+      overrides: {}
+      sha256: 8143c961c38974fa365202fd02f9eaf5e550eb576d491ac7d62f5f0ec3c160a3
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277406+00:00'
+      definition:
+        schema_version: 1
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            system_config: &id003
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.mobile_manipulator_pose_tracking
+          - name: higher_noise
+            system_config:
+              package: robot_experiments
+              path: config/experiments.yaml
+              group:
+              - compositions.common
+              - compositions.selections.localization_noise_study
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+      overrides: {}
+      sha256: e2c116231b7cbc4bd0d20684ead59919d67cecc6507e1593fc4750997e9a8a7c
+  EXP-SENSOR-NOISE:
+    name: Assigned sensor-noise comparison
+    legacy_entry: sensor_noise_study.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.904410+00:00'
+      definition:
+        schema_version: 2
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          system_config:
+            package: robot_bringup
+            path: config/system_manipulation_D_localized.yaml
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            parameters:
+              pose_white_noise_std:
+              - 0.04
+              - 0.04
+              - 0.03490658503988659
+          - name: higher_noise
+            parameters:
+              pose_white_noise_std:
+              - 0.08
+              - 0.08
+              - 0.06981317007977318
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: db59d6aa2e23cca0c1d227c38f4129079a13a7789c551f16e647e5e794ddbe67
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.403777+00:00'
+      definition:
+        schema_version: 2
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          system_config:
+            package: robot_experiments
+            path: config/systems/mobile_manipulator_pose_tracking.yaml
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            parameters:
+              pose_white_noise_std:
+              - 0.04
+              - 0.04
+              - 0.03490658503988659
+          - name: higher_noise
+            parameters:
+              pose_white_noise_std:
+              - 0.08
+              - 0.08
+              - 0.06981317007977318
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 8584ebd4cbc1c7878d88ea09448d84f7bf9778692dfe5d96c46dbb240cd79e34
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277500+00:00'
+      definition:
+        schema_version: 2
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          system_config: *id003
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            parameters:
+              pose_white_noise_std:
+              - 0.04
+              - 0.04
+              - 0.03490658503988659
+          - name: higher_noise
+            parameters:
+              pose_white_noise_std:
+              - 0.08
+              - 0.08
+              - 0.06981317007977318
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 263b8ddc990147cf06d3f7657d984aae672accdb26a0ee5cecdf28a20603ed15
+  EXP-SENSOR-NOISE-COMPOSITION:
+    name: Explicit assigned sensor-noise comparison
+    legacy_entry: sensor_noise_composition.yaml
+    deleted: false
+    revisions:
+    - revision: 1
+      created_utc: '2026-10-25T20:57:28.904553+00:00'
+      definition:
+        schema_version: 2
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          system_config:
+            package: robot_bringup
+            path: config/systems/mobile_manipulator_pose_tracking.yaml
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            parameters:
+              pose_white_noise_std:
+              - 0.04
+              - 0.04
+              - 0.03490658503988659
+          - name: higher_noise
+            parameters:
+              pose_white_noise_std:
+              - 0.08
+              - 0.08
+              - 0.06981317007977318
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 973271795ee5fcb2df27856908577808694cdbbaf4443d40757b229182be7600
+    - revision: 2
+      created_utc: '2026-10-26T08:00:47.403892+00:00'
+      definition:
+        schema_version: 2
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          system_config:
+            package: robot_experiments
+            path: config/systems/mobile_manipulator_pose_tracking.yaml
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            parameters:
+              pose_white_noise_std:
+              - 0.04
+              - 0.04
+              - 0.03490658503988659
+          - name: higher_noise
+            parameters:
+              pose_white_noise_std:
+              - 0.08
+              - 0.08
+              - 0.06981317007977318
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 8584ebd4cbc1c7878d88ea09448d84f7bf9778692dfe5d96c46dbb240cd79e34
+    - revision: 3
+      created_utc: '2026-10-27T08:39:18.277587+00:00'
+      definition:
+        schema_version: 2
+        experiment:
+          name: sensor_noise_comparison
+          description: Bounded sensing comparison, not a ranking or identical-trajectory
+            experiment.
+          system_config: *id003
+          duration: 8.0
+          settling_time: 3.0
+          seeds:
+          - 42
+          variants:
+          - name: baseline
+            parameters:
+              pose_white_noise_std:
+              - 0.04
+              - 0.04
+              - 0.03490658503988659
+          - name: higher_noise
+            parameters:
+              pose_white_noise_std:
+              - 0.08
+              - 0.08
+              - 0.06981317007977318
+          comparison:
+            schema_version: 1
+            domain: sensor_parameters
+            variables:
+            - name: pose_white_noise_std
+              path: localization_sensor.localization_sensor.white_noise_std
+              values:
+              - - 0.04
+                - 0.04
+                - 0.03490658503988659
+              - - 0.08
+                - 0.08
+                - 0.06981317007977318
+          metrics:
+          - tracking_distance
+          - pointing_error
+          - prediction_rmse
+          - estimation_error
+          - joint_speed_violation
+          - joint_position_violation
+          - realtime_factor
+          - control_compute
+          output:
+            directory: results/experiments
+          runtime:
+            enable_actuation: true
+          execution:
+            readiness_timeout: 45.0
+            stall_timeout: 12.0
+            wall_timeout: 150.0
+            shutdown_timeout: 5.0
+            max_skew: 0.15
+            failure_policy: continue
+            record_actuator_trace: true
+      overrides: {}
+      sha256: 263b8ddc990147cf06d3f7657d984aae672accdb26a0ee5cecdf28a20603ed15
+generation: 2
+retired_ids: []

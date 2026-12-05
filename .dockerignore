@@ -1,0 +1,58 @@
+# Only reusable deployment inputs enter the image. Never transfer Git history,
+# notebooks, user stores, research datasets or local virtual environments.
+**
+# Include descendants directly: reopening an ancestor also admits its siblings.
+!Dockerfile
+!compose.yaml
+!.dockerignore
+!README.md
+!LICENSE
+!src/**
+!tools/docker/**
+!ml_workspace/research_models/gaussian_process/pyproject.toml
+!ml_workspace/research_models/gaussian_process/adaptive_tracking_gp/**
+
+# Final exclusions also apply below explicitly included source trees.
+**/.git
+**/.git/**
+**/.venv*
+**/.venv-ml
+**/__pycache__
+**/.pytest_cache
+**/.ipynb_checkpoints
+**/*.pyc
+**/*.pyo
+**/*.egg-info
+**/build
+**/install
+**/log
+**/*.so
+**/*.bak
+**/*.orig
+**/.env*
+**/.ssh
+**/.aws
+**/.codex
+**/.agents
+**/.vscode
+**/*.pem
+**/*.key
+**/rosbag2_*
+
+# Research artifacts and machine-local secrets are never deployment inputs.
+**/*.ipynb
+**/*.npz
+**/*.npy
+**/*.parquet
+**/*.pkl
+**/*.pickle
+**/*.joblib
+**/*.pt
+**/*.pth
+**/*.ckpt
+**/*.onnx
+**/*.h5
+**/*.hdf5
+**/credentials.*
+**/secrets.*
+**/config.local.*
